@@ -38,7 +38,7 @@ Replace the two example paths with the actual local extraction folder. Inspect h
 
 ## Public launch
 
-After the owner approves publication, upload the source tree to the planned SafetyNavigation GitHub repository. Use the separately checksummed `safetynavigation-data.zip` as a GitHub Release asset, together with the SHA-256 manifest, licence and modification disclosures. The local verified data page already offers exactly that archive through `/data/`. A public Release URL must be verified after publication.
+The approved source and matching archives are available from [v1.0.0-beta](https://github.com/chaityasshah/SafetyNavigation/releases/tag/v1.0.0-beta). The [public data archive](https://github.com/chaityasshah/SafetyNavigation/releases/download/v1.0.0-beta/safetynavigation-data.zip) and [SHA-256 release manifest](https://github.com/chaityasshah/SafetyNavigation/releases/download/v1.0.0-beta/release-manifest.json) accompany the licence and modification disclosures. The local verified data page offers the same archive through `/data/`.
 
 - Use a CPU host with at least an initial 2 GB RAM budget for one worker. Measure actual capacity.
 - Place Uvicorn behind an HTTPS reverse proxy with host validation and trusted forwarded-header settings. Restrict the backend port to the gateway.

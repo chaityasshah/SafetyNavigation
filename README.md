@@ -100,7 +100,7 @@ The expanded network contains 22,975 nodes and 51,280 directed edges. The verifi
 
 ## Run locally
 
-Requirements are Python 3.14, uv, Node 24 and the approved local runtime snapshot. The source repository alone cannot reconstruct every licensed, pinned asset without the corresponding verified inputs. The distinct public deployment and data offer packages are prepared locally. The public download URL awaits publication.
+Requirements are Python 3.14, uv, Node 24 and the approved local runtime snapshot. The source repository alone cannot reconstruct every licensed, pinned asset without the corresponding verified inputs. Download the verified public deployment and data offer from [v1.0.0-beta](https://github.com/chaityasshah/SafetyNavigation/releases/tag/v1.0.0-beta).
 
 From PowerShell in the project root, for a verified runtime directory already available locally:
 
@@ -136,4 +136,4 @@ npm.cmd --prefix frontend test
 
 ## Licensing and attribution
 
-Original application code is licensed under [MIT](LICENSE) by Chaitya Sapnesh Shah. Geographic datasets, dependencies and illustrations retain their own terms. See [data licensing and database offer](DATA_LICENSE.md), [source attribution](ATTRIBUTION.md), [artwork provenance](docs/ARTWORK_PROVENANCE.md) and [third-party notices](THIRD_PARTY_NOTICES.md). The application links to its matching data download and checksum. Public launch awaits the [release clearance decisions](docs/STAGE_G6_1_RELEASE_CLEARANCE.md).
+Original application code is licensed under [MIT](LICENSE) by Chaitya Sapnesh Shah. Geographic datasets, dependencies and illustrations retain their own terms. See [data licensing and database offer](DATA_LICENSE.md), [source attribution](ATTRIBUTION.md), [artwork provenance](docs/ARTWORK_PROVENANCE.md) and [third-party notices](THIRD_PARTY_NOTICES.md). The application links to its matching data download and checksum. The [public data offer](https://github.com/chaityasshah/SafetyNavigation/releases/download/v1.0.0-beta/safetynavigation-data.zip) and [SHA-256 release manifest](https://github.com/chaityasshah/SafetyNavigation/releases/download/v1.0.0-beta/release-manifest.json) accompany the published prerelease. Hosting verification remains pending.
