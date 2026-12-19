@@ -1,0 +1,49 @@
+
+# SafetyNavigation - Render deployment
+FROM python:3.14-slim-bookworm
+
+COPY --from=ghcr.io/astral-sh/uv:0.13.10 /uv /usr/local/bin/uv
+
+ENV UV_PYTHON_DOWNLOADS=never \
+    UV_LINK_MODE=copy \
+    UV_PROJECT_ENVIRONMENT=/opt/venv \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
+WORKDIR /app
+
+# Download and verify the official public deployment package
+RUN python -c "import urllib.request, hashlib, zipfile; \
+    url='https://github.com/chaityasshah/SafetyNavigation/releases/download/v1.0.0-beta/safetynavigation-public-deployment.zip'; \
+    path='/tmp/deployment.zip'; \
+    urllib.request.urlretrieve(url, path); \
+    f=open(path,'rb'); \
+    digest=hashlib.file_digest(f,'sha256').hexdigest(); \
+    f.close(); \
+    assert digest=='12a12257e1ae66781afcd49c1aba73f5635abf281708ddd95b293ee65c0ddcd9', 'Deployment checksum mismatch'; \
+    zipfile.ZipFile(path).extractall('/app')"
+
+# Verify required directories
+RUN test -d /app/runtime-data && \
+    test -d /app/public-release && \
+    test -f /app/frontend/dist/index.html && \
+    test -f /app/pyproject.toml && \
+    rm /tmp/deployment.zip
+
+# Install locked Python dependencies
+RUN uv sync --locked --no-dev --extra api --no-editable --no-python-downloads
+
+# Run as a non-root user
+RUN useradd --create-home --uid 10001 --shell /usr/sbin/nologin safetynav
+
+ENV PATH="/opt/venv/bin:$PATH" \
+    SAFETYNAV_ROOT="/app/runtime-data" \
+    SAFETYNAV_FRONTEND_DIST="/app/frontend/dist" \
+    SAFETYNAV_PUBLIC_RELEASE_DIR="/app/public-release" \
+    PORT=10000
+
+USER 10001:10001
+
+EXPOSE 10000
+
+CMD ["sh", "-c", "exec python -m uvicorn safetynavigation.api.production:create_production_app --factory --host 0.0.0.0 --port ${PORT:-10000} --workers 1 --no-access-log"]
