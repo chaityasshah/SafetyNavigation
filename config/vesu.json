@@ -1,0 +1,7 @@
+{
+  "name": "Vesu SNS Platina vicinity",
+  "center_lon_lat": [72.775941, 21.148861],
+  "report_radius_m": 700,
+  "buffer_m": 300,
+  "download_bbox_lon_lat": [72.7660, 21.1395, 72.7859, 21.1583]
+}

@@ -1,0 +1,80 @@
+{
+  "metric_crs": "EPSG:32643",
+  "buffers_m": [
+    25,
+    50
+  ],
+  "sources": {
+    "viirs": {
+      "dataset": "NOAA/VIIRS/DNB/MONTHLY_V1/VCMCFG",
+      "date": "2026-09",
+      "license": "Public domain",
+      "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NOAA_VIIRS_DNB_MONTHLY_V1_VCMCFG",
+      "grid": {
+        "crs": "EPSG:4326",
+        "resolution": [
+          0.0041666667,
+          0.0041666667
+        ]
+      }
+    },
+    "dynamic_world": {
+      "dataset": "GOOGLE/DYNAMICWORLD/V1",
+      "start": "2026-05-01",
+      "end_exclusive": "2026-11-01",
+      "license": "CC BY 4.0",
+      "catalog": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1",
+      "grid": {
+        "crs": "EPSG:32643",
+        "resolution": [
+          10,
+          10
+        ]
+      }
+    },
+    "buildings": {
+      "dataset": "GOOGLE/Research/open-buildings/v3/polygons",
+      "inference": "2023-05",
+      "license": "CC BY 4.0",
+      "catalog": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings_v3_polygons"
+    }
+  },
+  "areas": {
+    "vesu": {
+      "name": "Vesu, Surat",
+      "center_lon_lat": [
+        72.775941,
+        21.148861
+      ],
+      "export_radius_m": 1000,
+      "report_radius_m": 700,
+      "viirs": "Vesu_VIIRS_2026_09.tif",
+      "dynamic_world": "Vesu_DynamicWorld_2026.tif",
+      "buildings": "Vesu_Buildings_V3.geojson",
+      "boundaries": "data/vesu/processed/boundaries.geojson",
+      "segments": "data/vesu/processed/pilot_segments.parquet",
+      "pois": "data/vesu/enrichment/entities.parquet",
+      "routes": "data/vesu/survey/examples.geojson"
+    },
+    "mumbai": {
+      "name": "Vidyavihar\u2013Ghatkopar provisional area",
+      "center_lon_lat": [
+        72.8975,
+        19.0775
+      ],
+      "export_radius_m": 1000,
+      "report_radius_m": 700,
+      "viirs": "Mumbai_VIIRS_2026_09.tif",
+      "dynamic_world": "Mumbai_DynamicWorld_2026.tif",
+      "buildings": "Mumbai_Buildings_V3.geojson",
+      "osm_query": "config/mumbai.overpassql",
+      "osm_snapshot": "mumbai_osm_snapshot.json",
+      "download_bbox_lon_lat": [
+        72.8877,
+        19.068,
+        72.9074,
+        19.087
+      ]
+    }
+  }
+}

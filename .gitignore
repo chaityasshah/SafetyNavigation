@@ -1,0 +1,25 @@
+.venv/
+.tools/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.uv-cache/
+build/
+dist/
+.coverage
+data/
+cache/
+outputs/
+.env
+.env.*
+secrets/
+
+# Track the upstream licence texts, not geographic inputs.
+!/licenses/data/
+!/licenses/data/**
+
+# Public data and runtime packages are release assets, separate from source.
+/runtime-data/
+/public-release/

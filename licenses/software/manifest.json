@@ -1,0 +1,586 @@
+{
+  "python": [
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "licence": "MIT",
+      "files": [
+        "annotated_doc-0.0.7.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "licence": "MIT",
+      "files": [
+        "annotated_types-0.8.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "licence": "MIT",
+      "files": [
+        "anyio-4.16.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "licence": "MPL-2.0",
+      "files": [
+        "certifi-2026.11.20.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "licence": "MIT",
+      "files": [
+        "charset_normalizer-3.5.3.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "licence": "BSD-3-Clause",
+      "files": [
+        "click-8.5.1.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "fastapi",
+      "version": "0.165.0",
+      "licence": "MIT",
+      "files": [
+        "fastapi-0.165.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "geopandas",
+      "version": "1.2.0",
+      "licence": "BSD-3-Clause",
+      "files": [
+        "geopandas-1.2.0.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "licence": "MIT",
+      "files": [
+        "h11-0.16.0.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "idna",
+      "version": "3.20",
+      "licence": "BSD-3-Clause",
+      "files": [
+        "idna-3.20.dist-info/licenses/LICENSE.md"
+      ]
+    },
+    {
+      "name": "networkx",
+      "version": "3.7",
+      "licence": "BSD-3-Clause",
+      "files": [
+        "networkx-3.7.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.5",
+      "licence": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "files": [
+        "numpy-2.5.5.dist-info/licenses/LICENSE.txt",
+        "numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+        "numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+        "numpy-2.5.5.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+        "numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+        "numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+        "numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
+        "numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+        "numpy-2.5.5.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+        "numpy-2.5.5.dist-info/licenses/numpy/ma/LICENSE",
+        "numpy-2.5.5.dist-info/licenses/numpy/random/LICENSE.md",
+        "numpy-2.5.5.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+        "numpy-2.5.5.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+        "numpy-2.5.5.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+        "numpy-2.5.5.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+        "numpy-2.5.5.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+        "numpy-2.5.5.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
+        "numpy/_core/include/numpy/random/LICENSE.txt",
+        "numpy/ma/LICENSE",
+        "numpy/random/LICENSE.md"
+      ]
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.45.2",
+      "licence": "Apache-2.0",
+      "files": [
+        "opentelemetry_api-1.45.2.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "osmnx",
+      "version": "2.2.0",
+      "licence": "MIT",
+      "files": [
+        "osmnx-2.2.0.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "licence": "Apache-2.0 OR BSD-2-Clause",
+      "files": [
+        "packaging-26.4.dist-info/licenses/LICENSE",
+        "packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+        "packaging-26.4.dist-info/licenses/LICENSE.BSD",
+        "packaging/licenses/__init__.py",
+        "packaging/licenses/_spdx.py"
+      ]
+    },
+    {
+      "name": "pandas",
+      "version": "3.1.1",
+      "licence": "BSD-3-Clause",
+      "files": [
+        "pandas-3.1.1.dist-info/licenses/LICENSE",
+        "pandas-3.1.1.dist-info/licenses/LICENSES/BOTTLENECK_LICENCE",
+        "pandas-3.1.1.dist-info/licenses/LICENSES/DATEUTIL_LICENSE",
+        "pandas-3.1.1.dist-info/licenses/LICENSES/HAVEN_LICENSE",
+        "pandas-3.1.1.dist-info/licenses/LICENSES/HAVEN_MIT",
+        "pandas-3.1.1.dist-info/licenses/LICENSES/KLIB_LICENSE",
+        "pandas-3.1.1.dist-info/licenses/LICENSES/MUSL_LICENSE",
+        "pandas-3.1.1.dist-info/licenses/LICENSES/NUMPY_LICENSE",
+        "pandas-3.1.1.dist-info/licenses/LICENSES/PACKAGING_LICENSE",
+        "pandas-3.1.1.dist-info/licenses/LICENSES/PSF_LICENSE",
+        "pandas-3.1.1.dist-info/licenses/LICENSES/PYPERCLIP_LICENSE",
+        "pandas-3.1.1.dist-info/licenses/LICENSES/PYUPGRADE_LICENSE",
+        "pandas-3.1.1.dist-info/licenses/LICENSES/SAS7BDAT_LICENSE",
+        "pandas-3.1.1.dist-info/licenses/LICENSES/STATSBASE_JL_LICENSE",
+        "pandas-3.1.1.dist-info/licenses/LICENSES/ULTRAJSON_LICENSE",
+        "pandas-3.1.1.dist-info/licenses/LICENSES/XSIMD_LICENSE",
+        "pandas-3.1.1.dist-info/licenses/subprojects/fast_float-8.2.10/LICENSE-APACHE",
+        "pandas-3.1.1.dist-info/licenses/subprojects/fast_float-8.2.10/LICENSE-BOOST",
+        "pandas-3.1.1.dist-info/licenses/subprojects/fast_float-8.2.10/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "pyarrow",
+      "version": "26.0.1",
+      "licence": "Apache-2.0",
+      "files": [
+        "pyarrow-26.0.1.dist-info/licenses/LICENSE.txt",
+        "pyarrow-26.0.1.dist-info/licenses/NOTICE.txt"
+      ]
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "licence": "MIT",
+      "files": [
+        "pydantic-2.14.4.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "pydantic-core",
+      "version": "2.50.5",
+      "licence": "MIT",
+      "files": [
+        "pydantic_core-2.50.5.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "pyogrio",
+      "version": "0.13.0",
+      "licence": "MIT License\n\nCopyright (c) 2020-2024 Brendan C. Ward and pyogrio contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "files": [
+        "pyogrio-0.13.0.dist-info/licenses/LICENSE",
+        "pyogrio/gdal_data/LICENSE.TXT",
+        "pyogrio/gdal_data/copyright",
+        "pyogrio/proj_data/copyright"
+      ]
+    },
+    {
+      "name": "pyproj",
+      "version": "3.8.0",
+      "licence": "MIT",
+      "files": [
+        "pyproj-3.8.0.dist-info/licenses/LICENSE",
+        "pyproj-3.8.0.dist-info/licenses/LICENSE_proj",
+        "pyproj/proj_dir/share/proj/copyright"
+      ]
+    },
+    {
+      "name": "python-dateutil",
+      "version": "4.0.0",
+      "licence": "BSD-3-Clause",
+      "files": [
+        "python_dateutil-4.0.0.dist-info/licenses/AUTHORS.md",
+        "python_dateutil-4.0.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "requests",
+      "version": "2.34.2",
+      "licence": "Apache-2.0",
+      "files": [
+        "requests-2.34.2.dist-info/licenses/LICENSE",
+        "requests-2.34.2.dist-info/licenses/NOTICE"
+      ]
+    },
+    {
+      "name": "shapely",
+      "version": "2.2.0",
+      "licence": "BSD-3-Clause",
+      "files": [
+        "shapely-2.2.0.dist-info/licenses/LICENSE.txt",
+        "shapely-2.2.0.dist-info/licenses/LICENSE_GEOS",
+        "shapely-2.2.0.dist-info/licenses/LICENSE_win32"
+      ]
+    },
+    {
+      "name": "starlette",
+      "version": "1.10.0",
+      "licence": "BSD-3-Clause",
+      "files": [
+        "starlette-1.10.0.dist-info/licenses/LICENSE.md"
+      ]
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "licence": "PSF-2.0",
+      "files": [
+        "typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "licence": "MIT",
+      "files": [
+        "typing_inspection-0.4.5.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.6",
+      "licence": "Apache-2.0",
+      "files": [
+        "tzdata-2026.6.dist-info/licenses/LICENSE",
+        "tzdata-2026.6.dist-info/licenses/licenses/LICENSE_APACHE"
+      ]
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.0",
+      "licence": "MIT",
+      "files": [
+        "urllib3-2.8.0.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.55.0",
+      "licence": "BSD-3-Clause",
+      "files": [
+        "uvicorn-0.55.0.dist-info/licenses/LICENSE.md"
+      ]
+    }
+  ],
+  "frontend": [
+    {
+      "name": "@fontsource-variable/bricolage-grotesque",
+      "version": "5.3.2",
+      "licence": "OFL-1.1",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@fontsource-variable/inter",
+      "version": "5.3.0",
+      "licence": "OFL-1.1",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@fontsource-variable/plus-jakarta-sans",
+      "version": "5.3.0",
+      "licence": "OFL-1.1",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@fontsource/instrument-serif",
+      "version": "5.3.1",
+      "licence": "OFL-1.1",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@mapbox/jsonlint-lines-primitives",
+      "version": "2.0.3",
+      "licence": "MIT",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@mapbox/point-geometry",
+      "version": "1.1.0",
+      "licence": "ISC",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@mapbox/tiny-sdf",
+      "version": "2.3.0",
+      "licence": "BSD-2-Clause",
+      "files": [
+        "LICENSE.txt"
+      ]
+    },
+    {
+      "name": "@mapbox/unitbezier",
+      "version": "0.0.1",
+      "licence": "BSD-2-Clause",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@mapbox/vector-tile",
+      "version": "2.0.5",
+      "licence": "BSD-3-Clause",
+      "files": [
+        "LICENSE.txt"
+      ]
+    },
+    {
+      "name": "@mapbox/whoots-js",
+      "version": "3.1.0",
+      "licence": "ISC",
+      "files": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "name": "@maplibre/geojson-vt",
+      "version": "6.3.3",
+      "licence": "ISC",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@maplibre/maplibre-gl-style-spec",
+      "version": "24.10.0",
+      "licence": "ISC",
+      "files": [
+        "LICENSE.txt"
+      ]
+    },
+    {
+      "name": "@mapbox/unitbezier",
+      "version": "1.0.0",
+      "licence": "BSD-2-Clause",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@maplibre/mlt",
+      "version": "1.4.0",
+      "licence": "(MIT OR Apache-2.0)",
+      "files": [
+        "LICENSE.txt"
+      ]
+    },
+    {
+      "name": "@maplibre/vt-pbf",
+      "version": "4.3.3",
+      "licence": "MIT",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "pbf",
+      "version": "5.2.1",
+      "licence": "BSD-3-Clause",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@types/geojson",
+      "version": "7946.0.16",
+      "licence": "MIT",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "earcut",
+      "version": "3.2.4",
+      "licence": "ISC",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "gl-matrix",
+      "version": "3.4.4",
+      "licence": "MIT",
+      "files": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "name": "gsap",
+      "version": "3.12.5",
+      "licence": "Standard 'no charge' license: https://gsap.com/standard-license. Club GSAP members get more: https://gsap.com/licensing/. Why GreenSock doesn't employ an MIT license: https://gsap.com/why-license/",
+      "files": [
+        "gsap-core.js (copyright and licence header)"
+      ]
+    },
+    {
+      "name": "json-stringify-pretty-compact",
+      "version": "4.0.0",
+      "licence": "MIT",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "kdbush",
+      "version": "4.1.0",
+      "licence": "ISC",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "lucide-react",
+      "version": "0.577.0",
+      "licence": "ISC",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "maplibre-gl",
+      "version": "5.24.1",
+      "licence": "BSD-3-Clause",
+      "files": [
+        "LICENSE.txt"
+      ]
+    },
+    {
+      "name": "minimist",
+      "version": "1.2.8",
+      "licence": "MIT",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "murmurhash-js",
+      "version": "1.0.0",
+      "licence": "MIT",
+      "files": [
+        "README.md (license section)"
+      ]
+    },
+    {
+      "name": "pbf",
+      "version": "4.0.2",
+      "licence": "BSD-3-Clause",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "potpack",
+      "version": "2.1.0",
+      "licence": "ISC",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "protocol-buffers-schema",
+      "version": "3.6.1",
+      "licence": "MIT",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "quickselect",
+      "version": "3.0.0",
+      "licence": "ISC",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "react",
+      "version": "19.3.1",
+      "licence": "MIT",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "react-dom",
+      "version": "19.3.1",
+      "licence": "MIT",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "resolve-protobuf-schema",
+      "version": "2.1.0",
+      "licence": "MIT",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "scheduler",
+      "version": "0.28.0",
+      "licence": "MIT",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "three",
+      "version": "0.187.0",
+      "licence": "MIT",
+      "files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "tinyqueue",
+      "version": "3.0.0",
+      "licence": "ISC",
+      "files": [
+        "LICENSE"
+      ]
+    }
+  ]
+}

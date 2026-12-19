@@ -1,0 +1,17 @@
+{
+  "detour_limit": 0.35,
+  "candidate_limit": 100,
+  "section_max_m": 110,
+  "pairs": [
+    {
+      "id": "Ankur",
+      "origin_osm_id": 522284438,
+      "destination_osm_id": 6982058554
+    },
+    {
+      "id": "Florence",
+      "origin_osm_id": 522284438,
+      "destination_osm_id": 7592765750
+    }
+  ]
+}

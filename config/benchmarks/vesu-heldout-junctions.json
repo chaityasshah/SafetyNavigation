@@ -1,0 +1,331 @@
+{
+  "graph_sha256": "80a9efc222cf129f33bb531a1b1b9a94580f5d5aaeef1175335706416938f014",
+  "seed": 2718228,
+  "legacy_reporting_polygon_excluded": true,
+  "pairs": [
+    {
+      "zone": "west",
+      "aerial_band_m": [
+        400,
+        1200
+      ],
+      "origin_osm_node": 8696228442,
+      "destination_osm_node": 8704109768
+    },
+    {
+      "zone": "west",
+      "aerial_band_m": [
+        400,
+        1200
+      ],
+      "origin_osm_node": 10143316633,
+      "destination_osm_node": 8794413846
+    },
+    {
+      "zone": "west",
+      "aerial_band_m": [
+        400,
+        1200
+      ],
+      "origin_osm_node": 8752660788,
+      "destination_osm_node": 8795367774
+    },
+    {
+      "zone": "west",
+      "aerial_band_m": [
+        400,
+        1200
+      ],
+      "origin_osm_node": 8752149849,
+      "destination_osm_node": 8785467114
+    },
+    {
+      "zone": "west",
+      "aerial_band_m": [
+        1200,
+        2600
+      ],
+      "origin_osm_node": 10143295007,
+      "destination_osm_node": 8794454772
+    },
+    {
+      "zone": "west",
+      "aerial_band_m": [
+        1200,
+        2600
+      ],
+      "origin_osm_node": 5333535094,
+      "destination_osm_node": 8692258140
+    },
+    {
+      "zone": "west",
+      "aerial_band_m": [
+        1200,
+        2600
+      ],
+      "origin_osm_node": 8721542282,
+      "destination_osm_node": 8795367733
+    },
+    {
+      "zone": "west",
+      "aerial_band_m": [
+        1200,
+        2600
+      ],
+      "origin_osm_node": 8794413863,
+      "destination_osm_node": 8811508337
+    },
+    {
+      "zone": "west",
+      "aerial_band_m": [
+        2600,
+        4600
+      ],
+      "origin_osm_node": 6015295919,
+      "destination_osm_node": 8788353796
+    },
+    {
+      "zone": "west",
+      "aerial_band_m": [
+        2600,
+        4600
+      ],
+      "origin_osm_node": 8788526353,
+      "destination_osm_node": 8752149859
+    },
+    {
+      "zone": "west",
+      "aerial_band_m": [
+        2600,
+        4600
+      ],
+      "origin_osm_node": 8797384718,
+      "destination_osm_node": 8788561040
+    },
+    {
+      "zone": "west",
+      "aerial_band_m": [
+        2600,
+        4600
+      ],
+      "origin_osm_node": 8788373840,
+      "destination_osm_node": 8720578905
+    },
+    {
+      "zone": "east",
+      "aerial_band_m": [
+        400,
+        1200
+      ],
+      "origin_osm_node": 9002966216,
+      "destination_osm_node": 8788599191
+    },
+    {
+      "zone": "east",
+      "aerial_band_m": [
+        400,
+        1200
+      ],
+      "origin_osm_node": 11328903692,
+      "destination_osm_node": 11268544316
+    },
+    {
+      "zone": "east",
+      "aerial_band_m": [
+        400,
+        1200
+      ],
+      "origin_osm_node": 5124530386,
+      "destination_osm_node": 2805147092
+    },
+    {
+      "zone": "east",
+      "aerial_band_m": [
+        400,
+        1200
+      ],
+      "origin_osm_node": 8738074505,
+      "destination_osm_node": 10213907146
+    },
+    {
+      "zone": "east",
+      "aerial_band_m": [
+        1200,
+        2600
+      ],
+      "origin_osm_node": 5333577563,
+      "destination_osm_node": 8723525086
+    },
+    {
+      "zone": "east",
+      "aerial_band_m": [
+        1200,
+        2600
+      ],
+      "origin_osm_node": 8708819398,
+      "destination_osm_node": 12043165452
+    },
+    {
+      "zone": "east",
+      "aerial_band_m": [
+        1200,
+        2600
+      ],
+      "origin_osm_node": 8716572904,
+      "destination_osm_node": 12839777835
+    },
+    {
+      "zone": "east",
+      "aerial_band_m": [
+        1200,
+        2600
+      ],
+      "origin_osm_node": 8700002281,
+      "destination_osm_node": 8788432504
+    },
+    {
+      "zone": "east",
+      "aerial_band_m": [
+        2600,
+        4600
+      ],
+      "origin_osm_node": 8720831769,
+      "destination_osm_node": 8737641927
+    },
+    {
+      "zone": "east",
+      "aerial_band_m": [
+        2600,
+        4600
+      ],
+      "origin_osm_node": 9787296595,
+      "destination_osm_node": 8792370281
+    },
+    {
+      "zone": "east",
+      "aerial_band_m": [
+        2600,
+        4600
+      ],
+      "origin_osm_node": 8696248673,
+      "destination_osm_node": 8787729789
+    },
+    {
+      "zone": "east",
+      "aerial_band_m": [
+        2600,
+        4600
+      ],
+      "origin_osm_node": 13638167566,
+      "destination_osm_node": 8720580324
+    },
+    {
+      "zone": "cross",
+      "aerial_band_m": [
+        400,
+        1200
+      ],
+      "origin_osm_node": 6015254091,
+      "destination_osm_node": 6015254212
+    },
+    {
+      "zone": "cross",
+      "aerial_band_m": [
+        400,
+        1200
+      ],
+      "origin_osm_node": 8785467072,
+      "destination_osm_node": 8720831801
+    },
+    {
+      "zone": "cross",
+      "aerial_band_m": [
+        400,
+        1200
+      ],
+      "origin_osm_node": 5331959738,
+      "destination_osm_node": 8721456044
+    },
+    {
+      "zone": "cross",
+      "aerial_band_m": [
+        400,
+        1200
+      ],
+      "origin_osm_node": 6015357724,
+      "destination_osm_node": 3170063539
+    },
+    {
+      "zone": "cross",
+      "aerial_band_m": [
+        1200,
+        2600
+      ],
+      "origin_osm_node": 9003536190,
+      "destination_osm_node": 8670448704
+    },
+    {
+      "zone": "cross",
+      "aerial_band_m": [
+        1200,
+        2600
+      ],
+      "origin_osm_node": 8720525676,
+      "destination_osm_node": 8708620516
+    },
+    {
+      "zone": "cross",
+      "aerial_band_m": [
+        1200,
+        2600
+      ],
+      "origin_osm_node": 8752148293,
+      "destination_osm_node": 8721232544
+    },
+    {
+      "zone": "cross",
+      "aerial_band_m": [
+        1200,
+        2600
+      ],
+      "origin_osm_node": 8721475940,
+      "destination_osm_node": 8787729760
+    },
+    {
+      "zone": "cross",
+      "aerial_band_m": [
+        2600,
+        4600
+      ],
+      "origin_osm_node": 8752797190,
+      "destination_osm_node": 8704634104
+    },
+    {
+      "zone": "cross",
+      "aerial_band_m": [
+        2600,
+        4600
+      ],
+      "origin_osm_node": 8794413905,
+      "destination_osm_node": 8721542269
+    },
+    {
+      "zone": "cross",
+      "aerial_band_m": [
+        2600,
+        4600
+      ],
+      "origin_osm_node": 8788561131,
+      "destination_osm_node": 8721475965
+    },
+    {
+      "zone": "cross",
+      "aerial_band_m": [
+        2600,
+        4600
+      ],
+      "origin_osm_node": 6015254106,
+      "destination_osm_node": 8700002230
+    }
+  ]
+}

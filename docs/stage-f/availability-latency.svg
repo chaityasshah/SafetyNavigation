@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1010" height="382" viewBox="0 0 1010 382" role="img" aria-label="Stage F availability and latency charts">
+<rect width="1010" height="382" fill="#f8fbfc"/>
+<g font-family="system-ui,sans-serif" fill="#1a2e42">
+<text x="46" y="38" font-weight="bold">Contextual alternative availability</text>
+<text x="46" y="62" font-size="12">% of pairs</text>
+<path d="M125.0 76V335" stroke="#d9e0e5"/>
+<text x="125.0" y="354" text-anchor="middle" font-size="11">0</text>
+<path d="M175.0 76V335" stroke="#d9e0e5"/>
+<text x="175.0" y="354" text-anchor="middle" font-size="11">10</text>
+<path d="M225.0 76V335" stroke="#d9e0e5"/>
+<text x="225.0" y="354" text-anchor="middle" font-size="11">20</text>
+<path d="M275.0 76V335" stroke="#d9e0e5"/>
+<text x="275.0" y="354" text-anchor="middle" font-size="11">30</text>
+<path d="M325.0 76V335" stroke="#d9e0e5"/>
+<text x="325.0" y="354" text-anchor="middle" font-size="11">40</text>
+<path d="M375.0 76V335" stroke="#d9e0e5"/>
+<text x="375.0" y="354" text-anchor="middle" font-size="11">50</text>
+<path d="M425.0 76V335" stroke="#d9e0e5"/>
+<text x="425.0" y="354" text-anchor="middle" font-size="11">60</text>
+<path d="M475.0 76V335" stroke="#d9e0e5"/>
+<text x="475.0" y="354" text-anchor="middle" font-size="11">70</text>
+<text x="46" y="96" font-size="11">10% east</text>
+<rect x="125" y="85" width="166.7" height="13" rx="2" fill="#007f95"/>
+<text x="296.7" y="96" font-size="11">33</text>
+<text x="46" y="122" font-size="11">10% west</text>
+<rect x="125" y="111" width="250.0" height="13" rx="2" fill="#a54468"/>
+<text x="380.0" y="122" font-size="11">50</text>
+<text x="46" y="148" font-size="11">10% cross</text>
+<rect x="125" y="137" width="273.8" height="13" rx="2" fill="#596d9d"/>
+<text x="403.8" y="148" font-size="11">55</text>
+<text x="46" y="174" font-size="11">20% east</text>
+<rect x="125" y="163" width="226.2" height="13" rx="2" fill="#007f95"/>
+<text x="356.2" y="174" font-size="11">45</text>
+<text x="46" y="200" font-size="11">20% west</text>
+<rect x="125" y="189" width="309.5" height="13" rx="2" fill="#a54468"/>
+<text x="439.5" y="200" font-size="11">62</text>
+<text x="46" y="226" font-size="11">20% cross</text>
+<rect x="125" y="215" width="273.8" height="13" rx="2" fill="#596d9d"/>
+<text x="403.8" y="226" font-size="11">55</text>
+<text x="46" y="252" font-size="11">30% east</text>
+<rect x="125" y="241" width="261.9" height="13" rx="2" fill="#007f95"/>
+<text x="391.9" y="252" font-size="11">52</text>
+<text x="46" y="278" font-size="11">30% west</text>
+<rect x="125" y="267" width="321.4" height="13" rx="2" fill="#a54468"/>
+<text x="451.4" y="278" font-size="11">64</text>
+<text x="46" y="304" font-size="11">30% cross</text>
+<rect x="125" y="293" width="297.6" height="13" rx="2" fill="#596d9d"/>
+<text x="427.6" y="304" font-size="11">60</text>
+<text x="527" y="38" font-weight="bold">Warm in-process route latency by distance</text>
+<text x="527" y="62" font-size="12">milliseconds</text>
+<path d="M606.0 76V335" stroke="#d9e0e5"/>
+<text x="606.0" y="354" text-anchor="middle" font-size="11">0</text>
+<path d="M693.5 76V335" stroke="#d9e0e5"/>
+<text x="693.5" y="354" text-anchor="middle" font-size="11">2000</text>
+<path d="M781.0 76V335" stroke="#d9e0e5"/>
+<text x="781.0" y="354" text-anchor="middle" font-size="11">4000</text>
+<path d="M868.5 76V335" stroke="#d9e0e5"/>
+<text x="868.5" y="354" text-anchor="middle" font-size="11">6000</text>
+<path d="M956.0 76V335" stroke="#d9e0e5"/>
+<text x="956.0" y="354" text-anchor="middle" font-size="11">8000</text>
+<text x="527" y="96" font-size="11">short median</text>
+<rect x="606" y="85" width="8.3" height="13" rx="2" fill="#007f95"/>
+<text x="619.3" y="96" font-size="11">189</text>
+<text x="527" y="134" font-size="11">short p95</text>
+<rect x="606" y="123" width="19.4" height="13" rx="2" fill="#007f95"/>
+<text x="630.4" y="134" font-size="11">443</text>
+<text x="527" y="172" font-size="11">medium median</text>
+<rect x="606" y="161" width="23.6" height="13" rx="2" fill="#a54468"/>
+<text x="634.6" y="172" font-size="11">538</text>
+<text x="527" y="210" font-size="11">medium p95</text>
+<rect x="606" y="199" width="93.8" height="13" rx="2" fill="#a54468"/>
+<text x="704.8" y="210" font-size="11">2144</text>
+<text x="527" y="248" font-size="11">long median</text>
+<rect x="606" y="237" width="104.2" height="13" rx="2" fill="#596d9d"/>
+<text x="715.2" y="248" font-size="11">2382</text>
+<text x="527" y="286" font-size="11">long p95</text>
+<rect x="606" y="275" width="320.3" height="13" rx="2" fill="#596d9d"/>
+<text x="931.3" y="286" font-size="11">7320</text>
+</g>
+</svg>

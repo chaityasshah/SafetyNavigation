@@ -1,0 +1,3072 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SafetyNavigation",
+    "description": "Local evidence-aware pedestrian route comparisons.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthView"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/areas": {
+      "get": {
+        "summary": "Area List",
+        "operationId": "area_list_api_v1_areas_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AreaSummary"
+                  },
+                  "type": "array",
+                  "title": "Response Area List Api V1 Areas Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/areas/{area_id}": {
+      "get": {
+        "summary": "Area Detail",
+        "operationId": "area_detail_api_v1_areas__area_id__get",
+        "parameters": [
+          {
+            "name": "area_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32,
+              "pattern": "^[a-z][a-z0-9_-]*$",
+              "title": "Area Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AreaView"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/areas/{area_id}/context": {
+      "get": {
+        "summary": "Area Context",
+        "operationId": "area_context_api_v1_areas__area_id__context_get",
+        "parameters": [
+          {
+            "name": "area_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32,
+              "pattern": "^[a-z][a-z0-9_-]*$",
+              "title": "Area Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContextView"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/areas/{area_id}/map": {
+      "get": {
+        "summary": "Area Map",
+        "operationId": "area_map_api_v1_areas__area_id__map_get",
+        "parameters": [
+          {
+            "name": "area_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32,
+              "pattern": "^[a-z][a-z0-9_-]*$",
+              "title": "Area Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MapView"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/areas/{area_id}/places": {
+      "get": {
+        "summary": "Area Places",
+        "operationId": "area_places_api_v1_areas__area_id__places_get",
+        "parameters": [
+          {
+            "name": "area_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32,
+              "pattern": "^[a-z][a-z0-9_-]*$",
+              "title": "Area Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaceMap"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/areas/{area_id}/place-access": {
+      "get": {
+        "summary": "Area Place Access",
+        "operationId": "area_place_access_api_v1_areas__area_id__place_access_get",
+        "parameters": [
+          {
+            "name": "area_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32,
+              "pattern": "^[a-z][a-z0-9_-]*$",
+              "title": "Area Id"
+            }
+          },
+          {
+            "name": "place_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180,
+              "title": "Place Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaceAccess"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/areas/{area_id}/viewport": {
+      "get": {
+        "summary": "Area Viewport",
+        "operationId": "area_viewport_api_v1_areas__area_id__viewport_get",
+        "parameters": [
+          {
+            "name": "area_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32,
+              "pattern": "^[a-z][a-z0-9_-]*$",
+              "title": "Area Id"
+            }
+          },
+          {
+            "name": "bbox",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 110,
+              "title": "Bbox"
+            }
+          },
+          {
+            "name": "zoom",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 20,
+              "minimum": 10,
+              "title": "Zoom"
+            }
+          },
+          {
+            "name": "buildings",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Buildings"
+            }
+          },
+          {
+            "name": "context",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Context"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ViewportView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/areas/{area_id}/place-search": {
+      "post": {
+        "summary": "Area Place Search",
+        "operationId": "area_place_search_api_v1_areas__area_id__place_search_post",
+        "parameters": [
+          {
+            "name": "area_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32,
+              "pattern": "^[a-z][a-z0-9_-]*$",
+              "title": "Area Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlaceQuery"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaceMap"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/areas/{area_id}/layers": {
+      "get": {
+        "summary": "Area Layers",
+        "operationId": "area_layers_api_v1_areas__area_id__layers_get",
+        "parameters": [
+          {
+            "name": "area_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32,
+              "pattern": "^[a-z][a-z0-9_-]*$",
+              "title": "Area Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MapLayers"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/areas/{area_id}/layers/{layer}.png": {
+      "get": {
+        "summary": "Area Raster",
+        "operationId": "area_raster_api_v1_areas__area_id__layers__layer__png_get",
+        "parameters": [
+          {
+            "name": "area_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32,
+              "pattern": "^[a-z][a-z0-9_-]*$",
+              "title": "Area Id"
+            }
+          },
+          {
+            "name": "layer",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "viirs",
+                "landcover",
+                "built",
+                "trees"
+              ],
+              "type": "string",
+              "title": "Layer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/areas/{area_id}/segments/{layer}": {
+      "get": {
+        "summary": "Area Segments",
+        "operationId": "area_segments_api_v1_areas__area_id__segments__layer__get",
+        "parameters": [
+          {
+            "name": "area_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32,
+              "pattern": "^[a-z][a-z0-9_-]*$",
+              "title": "Area Id"
+            }
+          },
+          {
+            "name": "layer",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "segment_context",
+                "imagery"
+              ],
+              "type": "string",
+              "title": "Layer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SegmentCollection"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/policies": {
+      "get": {
+        "summary": "Policies",
+        "operationId": "policies_api_v1_policies_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/routes/compare": {
+      "post": {
+        "summary": "Compare",
+        "operationId": "compare_api_v1_routes_compare_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompareRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComparisonView"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Content Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AreaSummary": {
+        "properties": {
+          "area_id": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9_-]*$",
+            "title": "Area Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "center": {
+            "prefixItems": [
+              {
+                "type": "number",
+                "maximum": 180.0,
+                "minimum": -180.0
+              },
+              {
+                "type": "number",
+                "maximum": 90.0,
+                "minimum": -90.0
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Center"
+          },
+          "available": {
+            "type": "boolean",
+            "title": "Available"
+          },
+          "provisional": {
+            "type": "boolean",
+            "title": "Provisional"
+          }
+        },
+        "type": "object",
+        "required": [
+          "area_id",
+          "name",
+          "center",
+          "available",
+          "provisional"
+        ],
+        "title": "AreaSummary"
+      },
+      "AreaView": {
+        "properties": {
+          "area_id": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9_-]*$",
+            "title": "Area Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "center": {
+            "prefixItems": [
+              {
+                "type": "number",
+                "maximum": 180.0,
+                "minimum": -180.0
+              },
+              {
+                "type": "number",
+                "maximum": 90.0,
+                "minimum": -90.0
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Center"
+          },
+          "available": {
+            "type": "boolean",
+            "title": "Available"
+          },
+          "provisional": {
+            "type": "boolean",
+            "title": "Provisional"
+          },
+          "boundary": {
+            "anyOf": [
+              {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/PolygonGeometry"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MultiPolygonGeometry"
+                  }
+                ],
+                "discriminator": {
+                  "propertyName": "type",
+                  "mapping": {
+                    "MultiPolygon": "#/components/schemas/MultiPolygonGeometry",
+                    "Polygon": "#/components/schemas/PolygonGeometry"
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Boundary"
+          },
+          "supported_routing_extent": {
+            "type": "string",
+            "title": "Supported Routing Extent"
+          },
+          "network_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Network Version"
+          },
+          "osm_base_utc": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Osm Base Utc"
+          },
+          "context_layers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Context Layers"
+          },
+          "poi_inventory": {
+            "type": "string",
+            "enum": [
+              "partial",
+              "inventory_complete",
+              "unavailable"
+            ],
+            "title": "Poi Inventory",
+            "default": "unavailable"
+          },
+          "evidence_availability": {
+            "type": "string",
+            "title": "Evidence Availability"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          },
+          "attribution": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Attribution"
+          }
+        },
+        "type": "object",
+        "required": [
+          "area_id",
+          "name",
+          "center",
+          "available",
+          "provisional",
+          "boundary",
+          "supported_routing_extent",
+          "context_layers",
+          "evidence_availability",
+          "limitations",
+          "attribution"
+        ],
+        "title": "AreaView"
+      },
+      "BuildingCollection": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "FeatureCollection",
+            "title": "Type",
+            "default": "FeatureCollection"
+          },
+          "features": {
+            "items": {
+              "$ref": "#/components/schemas/BuildingFeature"
+            },
+            "type": "array",
+            "title": "Features"
+          }
+        },
+        "type": "object",
+        "required": [
+          "features"
+        ],
+        "title": "BuildingCollection"
+      },
+      "BuildingFeature": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "Feature",
+            "title": "Type",
+            "default": "Feature"
+          },
+          "geometry": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PolygonGeometry"
+              },
+              {
+                "$ref": "#/components/schemas/MultiPolygonGeometry"
+              }
+            ],
+            "title": "Geometry",
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "MultiPolygon": "#/components/schemas/MultiPolygonGeometry",
+                "Polygon": "#/components/schemas/PolygonGeometry"
+              }
+            }
+          },
+          "properties": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Properties"
+          }
+        },
+        "type": "object",
+        "required": [
+          "geometry"
+        ],
+        "title": "BuildingFeature"
+      },
+      "CompareRequest": {
+        "properties": {
+          "area_id": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9_-]*$",
+            "title": "Area Id"
+          },
+          "origin": {
+            "prefixItems": [
+              {
+                "type": "number",
+                "maximum": 180.0,
+                "minimum": -180.0
+              },
+              {
+                "type": "number",
+                "maximum": 90.0,
+                "minimum": -90.0
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Origin"
+          },
+          "destination": {
+            "prefixItems": [
+              {
+                "type": "number",
+                "maximum": 180.0,
+                "minimum": -180.0
+              },
+              {
+                "type": "number",
+                "maximum": 90.0,
+                "minimum": -90.0
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Destination"
+          },
+          "scenario": {
+            "type": "string",
+            "enum": [
+              "evening",
+              "late_night"
+            ],
+            "title": "Scenario"
+          },
+          "departure": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Departure"
+          },
+          "preference": {
+            "type": "string",
+            "enum": [
+              "distance",
+              "main_road",
+              "fewest_turns"
+            ],
+            "title": "Preference",
+            "default": "distance"
+          },
+          "automatic_options": {
+            "type": "boolean",
+            "title": "Automatic Options",
+            "default": false
+          },
+          "max_detour_pct": {
+            "type": "number",
+            "maximum": 30.0,
+            "minimum": 0.0,
+            "title": "Max Detour Pct",
+            "default": 30
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "area_id",
+          "origin",
+          "destination",
+          "scenario"
+        ],
+        "title": "CompareRequest"
+      },
+      "ComparisonView": {
+        "properties": {
+          "area_id": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9_-]*$",
+            "title": "Area Id"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "already_at_destination",
+              "no_feasible_mapped_route",
+              "shortest_only",
+              "insufficient_evidence",
+              "unranked_evidence_comparison",
+              "better_supported_illumination_route"
+            ],
+            "title": "State"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "routes": {
+            "items": {
+              "$ref": "#/components/schemas/RouteView"
+            },
+            "type": "array",
+            "title": "Routes"
+          },
+          "illumination_winner": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Illumination Winner"
+          },
+          "preference": {
+            "type": "string",
+            "enum": [
+              "distance",
+              "main_road",
+              "fewest_turns"
+            ],
+            "title": "Preference"
+          },
+          "preference_route": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preference Route"
+          },
+          "option_labels": {
+            "additionalProperties": {
+              "items": {
+                "type": "string",
+                "enum": [
+                  "fastest",
+                  "illumination",
+                  "main_road",
+                  "fewest_turns",
+                  "contextual"
+                ]
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Option Labels"
+          },
+          "context_status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "offered",
+                  "unavailable",
+                  "no_distinct_candidate",
+                  "outside_comparable_coverage",
+                  "no_material_improvement",
+                  "overlaps_displayed_route"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Context Status"
+          },
+          "supported_average_leaders": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Supported Average Leaders"
+          },
+          "candidates_examined": {
+            "type": "integer",
+            "title": "Candidates Examined"
+          },
+          "distinct_from_baseline_pool": {
+            "type": "integer",
+            "title": "Distinct From Baseline Pool"
+          },
+          "search_stop": {
+            "type": "string",
+            "title": "Search Stop"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/Policy"
+          },
+          "network_version": {
+            "type": "string",
+            "title": "Network Version"
+          },
+          "departure": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Departure"
+          },
+          "scenario": {
+            "type": "string",
+            "enum": [
+              "evening",
+              "late_night"
+            ],
+            "title": "Scenario"
+          },
+          "walking_kmh": {
+            "type": "number",
+            "title": "Walking Kmh"
+          },
+          "attribution": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Attribution"
+          },
+          "search_strategy": {
+            "type": "string",
+            "title": "Search Strategy"
+          },
+          "similar_candidates": {
+            "type": "integer",
+            "title": "Similar Candidates"
+          },
+          "duplicate_candidates": {
+            "type": "integer",
+            "title": "Duplicate Candidates"
+          },
+          "poi_inventory": {
+            "type": "string",
+            "enum": [
+              "partial",
+              "inventory_complete",
+              "unavailable"
+            ],
+            "title": "Poi Inventory"
+          },
+          "poi_inventory_note": {
+            "type": "string",
+            "title": "Poi Inventory Note"
+          },
+          "snap_detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snap Detail"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/EndpointView"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/EndpointView"
+          }
+        },
+        "type": "object",
+        "required": [
+          "area_id",
+          "state",
+          "reasons",
+          "explanation",
+          "routes",
+          "illumination_winner",
+          "preference",
+          "preference_route",
+          "supported_average_leaders",
+          "candidates_examined",
+          "distinct_from_baseline_pool",
+          "search_stop",
+          "policy",
+          "network_version",
+          "departure",
+          "scenario",
+          "walking_kmh",
+          "attribution",
+          "search_strategy",
+          "similar_candidates",
+          "duplicate_candidates",
+          "poi_inventory",
+          "poi_inventory_note",
+          "snap_detail",
+          "origin",
+          "destination"
+        ],
+        "title": "ComparisonView"
+      },
+      "ContextView": {
+        "properties": {
+          "area_id": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9_-]*$",
+            "title": "Area Id"
+          },
+          "boundary": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PolygonGeometry"
+              },
+              {
+                "$ref": "#/components/schemas/MultiPolygonGeometry"
+              }
+            ],
+            "title": "Boundary",
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "MultiPolygon": "#/components/schemas/MultiPolygonGeometry",
+                "Polygon": "#/components/schemas/PolygonGeometry"
+              }
+            }
+          },
+          "mapped_places": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlaceCollection"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "poi_inventory": {
+            "type": "string",
+            "enum": [
+              "partial",
+              "inventory_complete",
+              "unavailable"
+            ],
+            "title": "Poi Inventory"
+          },
+          "poi_inventory_note": {
+            "type": "string",
+            "title": "Poi Inventory Note"
+          },
+          "evidence_availability": {
+            "type": "string",
+            "title": "Evidence Availability"
+          },
+          "attribution": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Attribution"
+          }
+        },
+        "type": "object",
+        "required": [
+          "area_id",
+          "boundary",
+          "mapped_places",
+          "poi_inventory",
+          "poi_inventory_note",
+          "evidence_availability",
+          "attribution"
+        ],
+        "title": "ContextView"
+      },
+      "EndpointView": {
+        "properties": {
+          "original": {
+            "prefixItems": [
+              {
+                "type": "number",
+                "maximum": 180.0,
+                "minimum": -180.0
+              },
+              {
+                "type": "number",
+                "maximum": 90.0,
+                "minimum": -90.0
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Original"
+          },
+          "snapped": {
+            "anyOf": [
+              {
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "maximum": 180.0,
+                    "minimum": -180.0
+                  },
+                  {
+                    "type": "number",
+                    "maximum": 90.0,
+                    "minimum": -90.0
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snapped"
+          },
+          "snap_distance_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snap Distance M"
+          }
+        },
+        "type": "object",
+        "required": [
+          "original",
+          "snapped",
+          "snap_distance_m"
+        ],
+        "title": "EndpointView"
+      },
+      "EntranceOption": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "position": {
+            "prefixItems": [
+              {
+                "type": "number",
+                "maximum": 180.0,
+                "minimum": -180.0
+              },
+              {
+                "type": "number",
+                "maximum": 90.0,
+                "minimum": -90.0
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Position"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "mapped_entrance",
+              "mapped_access_path",
+              "locally_reviewed",
+              "reported_road"
+            ],
+            "title": "Source"
+          },
+          "reference": {
+            "type": "string",
+            "title": "Reference"
+          },
+          "reviewed_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed On"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "position",
+          "source",
+          "reference"
+        ],
+        "title": "EntranceOption"
+      },
+      "ErrorDetail": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "fields": {
+            "items": {
+              "$ref": "#/components/schemas/ErrorField"
+            },
+            "type": "array",
+            "title": "Fields"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorDetail"
+      },
+      "ErrorField": {
+        "properties": {
+          "field": {
+            "type": "string",
+            "title": "Field"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "field",
+          "code"
+        ],
+        "title": "ErrorField"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorDetail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthView": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "degraded",
+              "unavailable"
+            ],
+            "title": "Status"
+          },
+          "ready_areas": {
+            "items": {
+              "type": "string",
+              "maxLength": 32,
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9_-]*$"
+            },
+            "type": "array",
+            "title": "Ready Areas"
+          },
+          "unavailable_areas": {
+            "items": {
+              "type": "string",
+              "maxLength": 32,
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9_-]*$"
+            },
+            "type": "array",
+            "title": "Unavailable Areas"
+          },
+          "startup_seconds": {
+            "type": "number",
+            "title": "Startup Seconds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "ready_areas",
+          "unavailable_areas",
+          "startup_seconds"
+        ],
+        "title": "HealthView"
+      },
+      "IlluminationView": {
+        "properties": {
+          "coverage": {
+            "type": "number",
+            "title": "Coverage"
+          },
+          "sufficiency": {
+            "type": "number",
+            "title": "Sufficiency"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          },
+          "bounds": {
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Bounds"
+          },
+          "weakest_bounds": {
+            "anyOf": [
+              {
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weakest Bounds"
+          },
+          "weakest_supported": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WindowView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "longest_insufficient": {
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Longest Insufficient"
+          },
+          "reason_codes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reason Codes"
+          },
+          "observation_dates": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Observation Dates"
+          }
+        },
+        "type": "object",
+        "required": [
+          "coverage",
+          "sufficiency",
+          "score",
+          "bounds",
+          "weakest_bounds",
+          "weakest_supported",
+          "longest_insufficient",
+          "reason_codes",
+          "observation_dates"
+        ],
+        "title": "IlluminationView"
+      },
+      "LineGeometry": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "LineString",
+            "title": "Type"
+          },
+          "coordinates": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "maximum": 180.0,
+                  "minimum": -180.0
+                },
+                {
+                  "type": "number",
+                  "maximum": 90.0,
+                  "minimum": -90.0
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "minItems": 2,
+            "title": "Coordinates"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "coordinates"
+        ],
+        "title": "LineGeometry"
+      },
+      "MapLayers": {
+        "properties": {
+          "rasters": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/RasterLayer"
+            },
+            "propertyNames": {
+              "enum": [
+                "viirs",
+                "landcover",
+                "built",
+                "trees"
+              ]
+            },
+            "type": "object",
+            "title": "Rasters"
+          },
+          "segment_context": {
+            "type": "boolean",
+            "title": "Segment Context",
+            "default": false
+          },
+          "imagery": {
+            "type": "boolean",
+            "title": "Imagery",
+            "default": false
+          },
+          "imagery_cutoff": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Imagery Cutoff"
+          },
+          "imagery_reference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Imagery Reference"
+          }
+        },
+        "type": "object",
+        "title": "MapLayers"
+      },
+      "MapView": {
+        "properties": {
+          "streets": {
+            "$ref": "#/components/schemas/StreetCollection"
+          },
+          "buildings": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BuildingCollection"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "water": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BuildingCollection"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "waterways": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StreetCollection"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "streets"
+        ],
+        "title": "MapView"
+      },
+      "MappedContextView": {
+        "properties": {
+          "establishment_share": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Establishment Share"
+          },
+          "footprint_share": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Footprint Share"
+          },
+          "longest_mapped_gap_m": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longest Mapped Gap M"
+          }
+        },
+        "type": "object",
+        "required": [
+          "establishment_share",
+          "footprint_share",
+          "longest_mapped_gap_m"
+        ],
+        "title": "MappedContextView"
+      },
+      "MultiPolygonGeometry": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "MultiPolygon",
+            "title": "Type"
+          },
+          "coordinates": {
+            "items": {
+              "items": {
+                "items": {
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "maximum": 180.0,
+                      "minimum": -180.0
+                    },
+                    {
+                      "type": "number",
+                      "maximum": 90.0,
+                      "minimum": -90.0
+                    }
+                  ],
+                  "type": "array",
+                  "maxItems": 2,
+                  "minItems": 2
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Coordinates"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "coordinates"
+        ],
+        "title": "MultiPolygonGeometry"
+      },
+      "PlaceAccess": {
+        "properties": {
+          "source_records": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Source Records"
+          },
+          "footprint": {
+            "anyOf": [
+              {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/PolygonGeometry"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MultiPolygonGeometry"
+                  }
+                ],
+                "discriminator": {
+                  "propertyName": "type",
+                  "mapping": {
+                    "MultiPolygon": "#/components/schemas/MultiPolygonGeometry",
+                    "Polygon": "#/components/schemas/PolygonGeometry"
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Footprint"
+          },
+          "approximate_snap_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approximate Snap M"
+          },
+          "snap_warning_m": {
+            "type": "integer",
+            "title": "Snap Warning M",
+            "default": 20
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/EntranceOption"
+            },
+            "type": "array",
+            "title": "Options"
+          },
+          "preferred": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EntranceOption"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fallback_issue": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "mapped_barrier",
+                  "building_intersection",
+                  "multiple_options",
+                  "no_unique_snap"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fallback Issue"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source_records",
+          "approximate_snap_m",
+          "options"
+        ],
+        "title": "PlaceAccess"
+      },
+      "PlaceCollection": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "FeatureCollection",
+            "title": "Type",
+            "default": "FeatureCollection"
+          },
+          "features": {
+            "items": {
+              "$ref": "#/components/schemas/PlaceFeature"
+            },
+            "type": "array",
+            "title": "Features"
+          }
+        },
+        "type": "object",
+        "required": [
+          "features"
+        ],
+        "title": "PlaceCollection"
+      },
+      "PlaceFeature": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "Feature",
+            "title": "Type",
+            "default": "Feature"
+          },
+          "geometry": {
+            "$ref": "#/components/schemas/PointGeometry"
+          },
+          "properties": {
+            "$ref": "#/components/schemas/PlaceProperties"
+          }
+        },
+        "type": "object",
+        "required": [
+          "geometry",
+          "properties"
+        ],
+        "title": "PlaceFeature"
+      },
+      "PlaceMap": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "FeatureCollection",
+            "title": "Type",
+            "default": "FeatureCollection"
+          },
+          "features": {
+            "items": {
+              "$ref": "#/components/schemas/PlaceMapFeature"
+            },
+            "type": "array",
+            "title": "Features"
+          },
+          "inventory": {
+            "type": "string",
+            "enum": [
+              "partial",
+              "unavailable"
+            ],
+            "title": "Inventory"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note",
+            "default": "Partial mapped inventory. Opening hours, staffing and pedestrian access are unverified."
+          }
+        },
+        "type": "object",
+        "required": [
+          "features",
+          "inventory"
+        ],
+        "title": "PlaceMap"
+      },
+      "PlaceMapFeature": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "Feature",
+            "title": "Type",
+            "default": "Feature"
+          },
+          "geometry": {
+            "$ref": "#/components/schemas/PointGeometry"
+          },
+          "properties": {
+            "$ref": "#/components/schemas/PlaceMapProperties"
+          }
+        },
+        "type": "object",
+        "required": [
+          "geometry",
+          "properties"
+        ],
+        "title": "PlaceMapFeature"
+      },
+      "PlaceMapProperties": {
+        "properties": {
+          "entity_id": {
+            "type": "string",
+            "title": "Entity Id"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "providers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Providers"
+          },
+          "licenses": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Licenses"
+          },
+          "hours_state": {
+            "type": "string",
+            "title": "Hours State"
+          },
+          "potential_assistance": {
+            "type": "boolean",
+            "title": "Potential Assistance"
+          },
+          "aliases": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Aliases"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          },
+          "location_hint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location Hint"
+          },
+          "use_review_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Use Review Url"
+          },
+          "map_visible": {
+            "type": "boolean",
+            "title": "Map Visible",
+            "default": true
+          },
+          "source_records": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Source Records"
+          }
+        },
+        "type": "object",
+        "required": [
+          "entity_id",
+          "name",
+          "category",
+          "sources",
+          "providers",
+          "licenses",
+          "hours_state",
+          "potential_assistance"
+        ],
+        "title": "PlaceMapProperties"
+      },
+      "PlaceProperties": {
+        "properties": {
+          "entity_id": {
+            "type": "string",
+            "title": "Entity Id"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "source": {
+            "type": "string",
+            "const": "OpenStreetMap",
+            "title": "Source"
+          },
+          "potential_assistance": {
+            "type": "boolean",
+            "title": "Potential Assistance"
+          }
+        },
+        "type": "object",
+        "required": [
+          "entity_id",
+          "name",
+          "category",
+          "source",
+          "potential_assistance"
+        ],
+        "title": "PlaceProperties"
+      },
+      "PlaceQuery": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 2,
+            "title": "Query"
+          }
+        },
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "title": "PlaceQuery"
+      },
+      "PlaceView": {
+        "properties": {
+          "entity_id": {
+            "type": "string",
+            "title": "Entity Id"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "distance_m": {
+            "type": "number",
+            "title": "Distance M"
+          },
+          "lon_lat": {
+            "prefixItems": [
+              {
+                "type": "number",
+                "maximum": 180.0,
+                "minimum": -180.0
+              },
+              {
+                "type": "number",
+                "maximum": 90.0,
+                "minimum": -90.0
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Lon Lat"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "entity_id",
+          "category",
+          "sources",
+          "distance_m",
+          "lon_lat",
+          "name",
+          "status"
+        ],
+        "title": "PlaceView"
+      },
+      "PointGeometry": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "Point",
+            "title": "Type"
+          },
+          "coordinates": {
+            "prefixItems": [
+              {
+                "type": "number",
+                "maximum": 180.0,
+                "minimum": -180.0
+              },
+              {
+                "type": "number",
+                "maximum": 90.0,
+                "minimum": -90.0
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Coordinates"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "coordinates"
+        ],
+        "title": "PointGeometry"
+      },
+      "Policy": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "title": "Version",
+            "default": "illumination-v1-experimental"
+          },
+          "horizon_days": {
+            "type": "number",
+            "title": "Horizon Days",
+            "default": 30
+          },
+          "window_m": {
+            "type": "number",
+            "title": "Window M",
+            "default": 100
+          },
+          "intermittent": {
+            "type": "number",
+            "title": "Intermittent",
+            "default": 0.5
+          },
+          "critical_quality": {
+            "type": "number",
+            "title": "Critical Quality",
+            "default": 0.5
+          },
+          "coverage_gate": {
+            "type": "number",
+            "title": "Coverage Gate",
+            "default": 0.8
+          },
+          "sufficiency_gate": {
+            "type": "number",
+            "title": "Sufficiency Gate",
+            "default": 0.7
+          },
+          "advantage": {
+            "type": "number",
+            "title": "Advantage",
+            "default": 0.05
+          },
+          "mean_tolerance": {
+            "type": "number",
+            "title": "Mean Tolerance",
+            "default": 0.05
+          }
+        },
+        "type": "object",
+        "title": "Policy"
+      },
+      "PolicyView": {
+        "properties": {
+          "illumination": {
+            "$ref": "#/components/schemas/Policy"
+          },
+          "timezone": {
+            "type": "string",
+            "title": "Timezone"
+          },
+          "scenarios": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "enum": [
+                "evening",
+                "late_night"
+              ]
+            },
+            "type": "object",
+            "title": "Scenarios"
+          },
+          "preferences": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "distance",
+                "main_road",
+                "fewest_turns"
+              ]
+            },
+            "type": "array",
+            "title": "Preferences"
+          },
+          "max_detour_pct": {
+            "type": "number",
+            "title": "Max Detour Pct"
+          },
+          "max_snap_m": {
+            "type": "number",
+            "title": "Max Snap M"
+          },
+          "candidate_limit": {
+            "type": "integer",
+            "title": "Candidate Limit"
+          },
+          "search_strategy": {
+            "type": "string",
+            "title": "Search Strategy"
+          },
+          "nearby_overlap_tolerance_m": {
+            "type": "number",
+            "title": "Nearby Overlap Tolerance M"
+          },
+          "max_overlap": {
+            "type": "number",
+            "title": "Max Overlap"
+          },
+          "walking_kmh": {
+            "type": "number",
+            "title": "Walking Kmh"
+          },
+          "notes": {
+            "type": "string",
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "illumination",
+          "timezone",
+          "scenarios",
+          "preferences",
+          "max_detour_pct",
+          "max_snap_m",
+          "candidate_limit",
+          "search_strategy",
+          "nearby_overlap_tolerance_m",
+          "max_overlap",
+          "walking_kmh",
+          "notes"
+        ],
+        "title": "PolicyView"
+      },
+      "PolygonGeometry": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "Polygon",
+            "title": "Type"
+          },
+          "coordinates": {
+            "items": {
+              "items": {
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "maximum": 180.0,
+                    "minimum": -180.0
+                  },
+                  {
+                    "type": "number",
+                    "maximum": 90.0,
+                    "minimum": -90.0
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Coordinates"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "coordinates"
+        ],
+        "title": "PolygonGeometry"
+      },
+      "RasterLayer": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "period": {
+            "type": "string",
+            "title": "Period"
+          },
+          "resolution": {
+            "type": "string",
+            "title": "Resolution"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          },
+          "legend": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "title": "Legend"
+          },
+          "coordinates": {
+            "prefixItems": [
+              {
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "maximum": 180.0,
+                    "minimum": -180.0
+                  },
+                  {
+                    "type": "number",
+                    "maximum": 90.0,
+                    "minimum": -90.0
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              {
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "maximum": 180.0,
+                    "minimum": -180.0
+                  },
+                  {
+                    "type": "number",
+                    "maximum": 90.0,
+                    "minimum": -90.0
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              {
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "maximum": 180.0,
+                    "minimum": -180.0
+                  },
+                  {
+                    "type": "number",
+                    "maximum": 90.0,
+                    "minimum": -90.0
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              {
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "maximum": 180.0,
+                    "minimum": -180.0
+                  },
+                  {
+                    "type": "number",
+                    "maximum": 90.0,
+                    "minimum": -90.0
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              }
+            ],
+            "type": "array",
+            "maxItems": 4,
+            "minItems": 4,
+            "title": "Coordinates"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "period",
+          "resolution",
+          "unit",
+          "source",
+          "url",
+          "note",
+          "legend",
+          "coordinates"
+        ],
+        "title": "RasterLayer"
+      },
+      "RouteView": {
+        "properties": {
+          "route_id": {
+            "type": "string",
+            "title": "Route Id"
+          },
+          "geometry": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PointGeometry"
+              },
+              {
+                "$ref": "#/components/schemas/LineGeometry"
+              }
+            ],
+            "title": "Geometry",
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "LineString": "#/components/schemas/LineGeometry",
+                "Point": "#/components/schemas/PointGeometry"
+              }
+            }
+          },
+          "distance_m": {
+            "type": "number",
+            "title": "Distance M"
+          },
+          "duration_min": {
+            "type": "number",
+            "title": "Duration Min"
+          },
+          "detour_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detour Pct"
+          },
+          "physical_overlap": {
+            "type": "number",
+            "title": "Physical Overlap"
+          },
+          "near_parallel_overlap": {
+            "type": "number",
+            "title": "Near Parallel Overlap"
+          },
+          "main_road_share": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Main Road Share"
+          },
+          "turns": {
+            "type": "integer",
+            "title": "Turns"
+          },
+          "illumination": {
+            "$ref": "#/components/schemas/IlluminationView"
+          },
+          "mapped_places": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/PlaceView"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mapped Places"
+          },
+          "gate_failures": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Gate Failures"
+          },
+          "measured_illumination_m": {
+            "type": "number",
+            "title": "Measured Illumination M"
+          },
+          "supported_indicators": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Supported Indicators"
+          },
+          "mapped_context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MappedContextView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "missing_critical_indicators": {
+            "items": {
+              "type": "string",
+              "const": "lighting"
+            },
+            "type": "array",
+            "title": "Missing Critical Indicators",
+            "readOnly": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "route_id",
+          "geometry",
+          "distance_m",
+          "duration_min",
+          "detour_pct",
+          "physical_overlap",
+          "near_parallel_overlap",
+          "main_road_share",
+          "turns",
+          "illumination",
+          "mapped_places",
+          "gate_failures",
+          "measured_illumination_m",
+          "supported_indicators",
+          "missing_critical_indicators"
+        ],
+        "title": "RouteView"
+      },
+      "SegmentCollection": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "FeatureCollection",
+            "title": "Type",
+            "default": "FeatureCollection"
+          },
+          "features": {
+            "items": {
+              "$ref": "#/components/schemas/SegmentFeature"
+            },
+            "type": "array",
+            "title": "Features"
+          }
+        },
+        "type": "object",
+        "required": [
+          "features"
+        ],
+        "title": "SegmentCollection"
+      },
+      "SegmentFeature": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "Feature",
+            "title": "Type",
+            "default": "Feature"
+          },
+          "geometry": {
+            "$ref": "#/components/schemas/LineGeometry"
+          },
+          "properties": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Properties"
+          }
+        },
+        "type": "object",
+        "required": [
+          "geometry",
+          "properties"
+        ],
+        "title": "SegmentFeature"
+      },
+      "StreetCollection": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "FeatureCollection",
+            "title": "Type",
+            "default": "FeatureCollection"
+          },
+          "features": {
+            "items": {
+              "$ref": "#/components/schemas/StreetFeature"
+            },
+            "type": "array",
+            "title": "Features"
+          }
+        },
+        "type": "object",
+        "required": [
+          "features"
+        ],
+        "title": "StreetCollection"
+      },
+      "StreetFeature": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "Feature",
+            "title": "Type",
+            "default": "Feature"
+          },
+          "geometry": {
+            "$ref": "#/components/schemas/LineGeometry"
+          },
+          "properties": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Properties"
+          }
+        },
+        "type": "object",
+        "required": [
+          "geometry",
+          "properties"
+        ],
+        "title": "StreetFeature"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "ViewportView": {
+        "properties": {
+          "map": {
+            "$ref": "#/components/schemas/MapView"
+          },
+          "places": {
+            "$ref": "#/components/schemas/PlaceMap"
+          },
+          "truncated": {
+            "type": "boolean",
+            "title": "Truncated",
+            "default": false
+          },
+          "segment_context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SegmentCollection"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "map",
+          "places"
+        ],
+        "title": "ViewportView"
+      },
+      "WindowView": {
+        "properties": {
+          "start_m": {
+            "type": "number",
+            "title": "Start M"
+          },
+          "end_m": {
+            "type": "number",
+            "title": "End M"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          }
+        },
+        "type": "object",
+        "required": [
+          "start_m",
+          "end_m",
+          "score"
+        ],
+        "title": "WindowView"
+      }
+    }
+  }
+}

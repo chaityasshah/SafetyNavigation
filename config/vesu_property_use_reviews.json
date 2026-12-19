@@ -1,0 +1,18 @@
+{
+  "reviews": [
+    {
+      "source_record": "overture:a9a389d5-0844-486b-a529-9992490eebfe",
+      "expected_name": "Star Galaxy",
+      "expected_address_terms": [
+        "VIP Road",
+        "ONGC Colony"
+      ],
+      "reviewed_aliases": [
+        "Raghuvir Star Galaxy"
+      ],
+      "evidence_url": "https://www.raghuvirdevelopers.com/completed-projects/",
+      "reviewed_on": "2026-12-02",
+      "basis": "Project owner confirmed apartment use. The official portfolio corroborates the project name and VIP Road. The existing Overture address and neighbouring mapped address mentions corroborate the identity. Review applies only to use and alias."
+    }
+  ]
+}

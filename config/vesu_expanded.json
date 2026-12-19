@@ -1,0 +1,17 @@
+{
+  "area_id": "vesu-expanded",
+  "name": "Vesu, Surat",
+  "center_lon_lat": [
+    72.7697,
+    21.1456
+  ],
+  "center_source": "Project owner confirmation, 2026-11-30, geographic centre only",
+  "metric_crs": "EPSG:32643",
+  "supported_radius_m": 5000,
+  "report_radius_m": 5000,
+  "buffer_m": 1000,
+  "osm_url": "https://download.geofabrik.de/asia/india/western-zone-261126.osm.pbf",
+  "overture_release": "2026-11-18.0",
+  "osm_sha256": "4dcf4d672d5526c7dd2ac99cb60d6f3865e8cd670d280de79a0bd86ea8828895",
+  "osm_replication_timestamp_utc": "2026-11-26T21:21:01Z"
+}
